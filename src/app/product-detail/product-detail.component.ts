@@ -34,6 +34,7 @@ export class ProductDetailComponent implements OnInit {
     if (this.product) {
       this.cartService.addToCart(this.product);
       alert('Đã thêm sản phẩm vào giỏ hàng!');
+      this.router.navigate(['/cart']);
     }
   }
 }

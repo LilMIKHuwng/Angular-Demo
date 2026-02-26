@@ -1,5 +1,6 @@
 import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { Product } from './product';
 
 @Injectable({
@@ -8,6 +9,9 @@ import { Product } from './product';
 export class CartService {
   private cartItems: { product: Product; quantity: number }[] = [];
   private isBrowser: boolean;
+  private cartSubject = new BehaviorSubject<
+    { product: Product; quantity: number }[]
+  >([]);
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -28,6 +32,7 @@ export class CartService {
     if (this.isBrowser) {
       this.saveCartToStorage();
     }
+    this.cartSubject.next(this.cartItems);
   }
 
   getCartItems(): { product: Product; quantity: number }[] {
@@ -41,6 +46,7 @@ export class CartService {
     if (this.isBrowser) {
       this.saveCartToStorage();
     }
+    this.cartSubject.next(this.cartItems);
   }
 
   updateQuantity(productId: number, quantity: number): void {
@@ -53,6 +59,7 @@ export class CartService {
         this.saveCartToStorage();
       }
     }
+    this.cartSubject.next(this.cartItems);
   }
 
   getTotalPrice(): number {
@@ -71,6 +78,11 @@ export class CartService {
     if (this.isBrowser) {
       this.saveCartToStorage();
     }
+    this.cartSubject.next(this.cartItems);
+  }
+
+  getCartObservable(): Observable<{ product: Product; quantity: number }[]> {
+    return this.cartSubject.asObservable();
   }
 
   private saveCartToStorage(): void {
