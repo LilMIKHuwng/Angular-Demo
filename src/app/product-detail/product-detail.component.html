@@ -1,0 +1,30 @@
+<div class="row" *ngIf="product; else notFound">
+  <div class="col-md-6">
+    <img
+      [src]="product.image"
+      [alt]="product.name"
+      class="img-fluid rounded shadow"
+    />
+  </div>
+  <div class="col-md-6">
+    <h2 class="mb-3">{{ product.name }}</h2>
+    <h4 class="text-primary mb-3">
+      {{ product.price | currency: "VND" : "symbol" : "1.0-0" }}
+    </h4>
+    <p class="mb-4">{{ product.description }}</p>
+    <div class="d-grid gap-2">
+      <button class="btn btn-success btn-lg" (click)="addToCart()">
+        Thêm vào giỏ hàng
+      </button>
+      <button class="btn btn-outline-secondary" (click)="goBack()">
+        Quay lại
+      </button>
+    </div>
+  </div>
+</div>
+<ng-template #notFound>
+  <div class="text-center">
+    <h3>Sản phẩm không tìm thấy.</h3>
+    <button class="btn btn-primary" (click)="goBack()">Quay lại</button>
+  </div>
+</ng-template>
